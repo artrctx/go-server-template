@@ -5,12 +5,16 @@ build:
 	@echo "Building..."
 	@go build -o main cmd/api/main.go
 
+dev:
+	@cd cmd/auth && pnpm dev
+
 # Run the application
 run:
 	@go run -race cmd/api/main.go
 
 run-auth:
-	@cd ./cmd/auth && pnpm dev
+	@cd ./cmd/auth && pnpm dev && \
+	cd ../.. && make watch
 
 playground:
 	@go run cmd/playground/main.go
